@@ -1,6 +1,7 @@
 ## WS.ITTC | IT - Health - Monitor
 
 - [Start](Home)
+- [Lizenz](Lizenz)
 - [Installation](Installation)
 - [Deinstallation](Deinstallation)
 - [Betriebsprüfung & Konfiguration](Betriebspruefung-und-Konfiguration)
