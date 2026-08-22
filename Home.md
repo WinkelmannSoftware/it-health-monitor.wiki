@@ -32,7 +32,7 @@ Zusätzlich werden die Linux-Basiswerkzeuge `systemctl`, `journalctl`, `sha256su
 
 ```bash
 sudo apt update && sudo apt install -y ca-certificates curl unzip jq smartmontools nvme-cli pciutils dmidecode util-linux lm-sensors
-
+```
 ### Installation
 
 ```bash
