@@ -1,1 +1,62 @@
-Inhalt: WS.ITTC | IT - Health - Monitor
+# WS.ITTC | IT - Health - Monitor
+
+Willkommen im GitHub-Wiki des **WS.ITTC | IT - Health - Monitor**.
+
+**Aktuelle Linux-Agent-Version:** `v1.0.12.1`  
+**Binary:** `wsittc-agent`  
+**Repository:** `WinkelmannSoftware/it-health-monitor`  
+**MVP-Zielsysteme:** Debian, Ubuntu und Linux Mint auf `amd64` und `arm64`
+
+> **Grundprinzip:** Der Linux-Agent sammelt Rohdaten, speichert Historie, puffert Nachrichten und überträgt sie optional an WS.ITTC. Fachliche Ampeln, Grenzwerte und Handlungsempfehlungen werden zentral in WS.ITTC ausgewertet.
+
+## Schnellstart
+
+### Installation
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/WinkelmannSoftware/it-health-monitor/main/install-from-github.sh -o /tmp/install-it-health-monitor.sh && sudo bash /tmp/install-it-health-monitor.sh
+```
+
+### Version prüfen
+
+```bash
+sudo wsittc-agent --version
+```
+
+Erwartet:
+
+```text
+WS.ITTC | IT - Health - Monitor v1.0.12.1
+```
+
+### Betriebsprüfung
+
+```bash
+sudo wsittc-agent --doctor
+```
+
+### Zeitplan prüfen
+
+```bash
+sudo wsittc-agent --schedule-status
+```
+
+### Wartungsmodus für 2 Minuten
+
+```bash
+sudo wsittc-agent --maintenance 2m
+```
+
+### Deinstallation
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/WinkelmannSoftware/it-health-monitor/main/uninstall.sh -o /tmp/uninstall-it-health-monitor.sh && sudo bash /tmp/uninstall-it-health-monitor.sh
+```
+
+## Wiki-Inhalt
+
+Nutze die Navigation in der Sidebar für Installation, Betrieb, Wartungsmodus, Messwerte, Outbox, Historie, Logs, Konfiguration und die vollständige Befehlsreferenz.
+
+---
+
+**Merksatz:** Der Agent misst. WS.ITTC bewertet.
