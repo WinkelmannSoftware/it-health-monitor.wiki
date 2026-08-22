@@ -8,6 +8,8 @@ Willkommen im GitHub-Wiki des **WS.ITTC | IT - Health - Monitor**.
 
 > **Grundprinzip:** Der Linux-Agent sammelt Rohdaten, speichert Historie, puffert Nachrichten und überträgt sie optional an WS.ITTC. Fachliche Ampeln, Grenzwerte und Handlungsempfehlungen werden zentral in WS.ITTC ausgewertet.
 
+> **Hinweis:** Die Installation ist nur der IT Health Monitor, das WS.ITTC wird noch entwickelt. Der Produktname ist WS.ITTC | IT + Heath + Monitor.
+
 ## Schnellstart
 
 ### Benötigte Programme
