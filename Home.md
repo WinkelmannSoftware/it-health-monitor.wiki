@@ -11,6 +11,28 @@ Willkommen im GitHub-Wiki des **WS.ITTC | IT - Health - Monitor**.
 
 ## Schnellstart
 
+### Benötigte Programme
+
+Für den WS.ITTC | IT - Health - Monitor Linux Agent werden folgende Programme benötigt:
+
+- `smartmontools` → `smartctl` für SMART-, HDD-, SSD- und NVMe-Daten
+- `nvme-cli` → `nvme` für zusätzliche NVMe-Diagnose
+- `pciutils` → `lspci` für PCI- und Hardwareinformationen
+- `dmidecode` → BIOS-, Mainboard- und RAM-Informationen
+- `util-linux` → `lsblk` für Datenträger und Blockgeräte
+- `lm-sensors` → `sensors` für Temperaturdiagnose
+- `jq` → lesbare JSON-Ausgaben
+- `curl` → Download von GitHub
+- `unzip` → Entpacken des Releases
+- `ca-certificates` → sichere HTTPS-Verbindungen
+
+Zusätzlich werden die Linux-Basiswerkzeuge `systemctl`, `journalctl`, `sha256sum`, `find` und `awk` benötigt.
+
+### Benötigte Programme installieren
+
+```bash
+sudo apt update && sudo apt install -y ca-certificates curl unzip jq smartmontools nvme-cli pciutils dmidecode util-linux lm-sensors
+
 ### Installation
 
 ```bash
