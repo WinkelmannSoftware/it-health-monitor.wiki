@@ -1,85 +1,52 @@
-# WS.ITTC | IT ‐ Health ‐ Monitor
-Willkommen im GitHub-Wiki des **WS.ITTC | IT - Health - Monitor**.
+# WS.ITTC
 
-**Aktuelle Linux-Agent-Version:** `v1.0.12.1`  
-**Binary:** `wsittc-agent`  
-**Repository:** `WinkelmannSoftware/it-health-monitor`  
-**MVP-Zielsysteme:** Debian, Ubuntu und Linux Mint auf `amd64` und `arm64`
+WS.ITTC ist ein entstehendes, selbst betriebenes IT Team Cockpit. Der **IT - Health - Monitor** ist ein zentraler Bestandteil: Linux-Agenten erfassen technische Rohdaten, der Server speichert und bewertet sie und das Webfrontend stellt Geräte, Historie und Zustände dar.
 
-> **Grundprinzip:** Der Linux-Agent sammelt Rohdaten, speichert Historie, puffert Nachrichten und überträgt sie optional an WS.ITTC. Fachliche Ampeln, Grenzwerte und Handlungsempfehlungen werden zentral in WS.ITTC ausgewertet.
+Das Projekt richtet sich an kleine Unternehmen, kleine IT-Teams, Selfhoster und Homelab-Anwender ohne eigenes großes Monitoring-Team.
 
-> **Hinweis:** Die Installation ist nur der IT Health Monitor, das WS.ITTC wird noch entwickelt. Der Produktname ist WS.ITTC | IT + Heath + Monitor. Das Produkt ist ein MVP Minimum Viable Product. Es wird in unserer lokalen Umgebung für Debian 12 und 13 sowie Ubuntu ab der Version 12.04 LTS getestet.
+## Entwicklungsstand am 25.08.2026
 
-## Schnellstart
+| Bereich | Status |
+|---|---|
+| Server, PostgreSQL und React-Weboberfläche | ✅ implementierte Grundlage |
+| Agent-Ingestion, Geräteübersicht, Historie und Health-Auswertung | ✅ implementiert |
+| Device Enrollment und individuelle Device Tokens | ✅ implementiert und praktisch getestet |
+| Zentrale Monitoring Policy und Rolloutstatus | ✅ implementiert und praktisch getestet |
+| Capacity Calculator V2 mit beobachteten Daten | ✅ implementiert |
+| Community-Login mit `admin`/`viewer` | ⬜ geplant |
+| E-Mail-Benachrichtigungen | ⬜ geplant |
+| Sicheres Agent Auto-Update | ⬜ geplant |
+| Enterprise-Funktionen für mehrere Organisationen | ⬜ spätere Entwicklungsstufe |
 
-### Benötigte Programme
+## Agent-Versionen
 
-Für den WS.ITTC | IT - Health - Monitor Linux Agent werden folgende Programme benötigt:
+- Aktuell veröffentlichtes GitHub-Release: **v1.0.12.1**
+- Aktueller Entwicklungskandidat: **v1.0.13** im Branch `feature/agent-policy-client-v1.0.13`
+- Stand des Bugfixes: Commit `cda1b5718237e939846a9dddc03f9c820c3815a6`
+- Paketkandidat: `wsittc-linux-agent-v1.0.13.2.zip`
+- Interne Agent-Version und Projektordner bleiben `1.0.13` beziehungsweise `wsittc-linux-agent-v1.0.13`
 
-- `smartmontools` → `smartctl` für SMART-, HDD-, SSD- und NVMe-Daten
-- `nvme-cli` → `nvme` für zusätzliche NVMe-Diagnose
-- `pciutils` → `lspci` für PCI- und Hardwareinformationen
-- `dmidecode` → BIOS-, Mainboard- und RAM-Informationen
-- `util-linux` → `lsblk` für Datenträger und Blockgeräte
-- `lm-sensors` → `sensors` für Temperaturdiagnose
-- `jq` → lesbare JSON-Ausgaben
-- `curl` → Download von GitHub
-- `unzip` → Entpacken des Releases
-- `ca-certificates` → sichere HTTPS-Verbindungen
+Für v1.0.13 existieren am 25.08.2026 noch kein Merge nach `main`, kein Tag und kein GitHub-Release. Die Version befindet sich im finalen Release-Test.
 
-Zusätzlich werden die Linux-Basiswerkzeuge `systemctl`, `journalctl`, `sha256sum`, `find` und `awk` benötigt.
-
-### Benötigte Programme installieren
-
-```bash
-sudo apt update && sudo apt install -y ca-certificates curl unzip jq smartmontools nvme-cli pciutils dmidecode util-linux lm-sensors
-```
-### Installation vom WS.ITTC | IT - Health - Monitor
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/WinkelmannSoftware/it-health-monitor/main/install-from-github.sh -o /tmp/install-it-health-monitor.sh && sudo bash /tmp/install-it-health-monitor.sh
-```
-
-### Version prüfen
-
-```bash
-sudo wsittc-agent --version
-```
-
-Erwartet:
+## Grundprinzip
 
 ```text
-WS.ITTC | IT - Health - Monitor v1.0.12.1
+Agent: sammelt → normalisiert → puffert → überträgt
+Server: speichert → bewertet → historisiert → warnt
 ```
 
-### Betriebsprüfung
+Health-Auswertung und Grenzwerte gehören auf den Server. Fehlende Sensorwerte werden als `unknown` behandelt und sind nicht automatisch ein Agentfehler.
 
-```bash
-sudo wsittc-agent --doctor
-```
+## Aktuelle Architektur
 
-### Zeitplan prüfen
+- Go-Backend
+- PostgreSQL
+- React + TypeScript + Vite
+- Produktionszugriff über Port `8080`
+- Vite-Port `5173` ausschließlich für die Frontend-Entwicklung
 
-```bash
-sudo wsittc-agent --schedule-status
-```
+## Dokumentation
 
-### Wartungsmodus für 2 Minuten
+Die Navigation führt zu Installation und Betrieb des Agenten sowie zu Serverarchitektur, APIs, Enrollment, Managed Policy, Health-Auswertung, Kapazitätsplanung, Sicherheit und Roadmap.
 
-```bash
-sudo wsittc-agent --maintenance 2m
-```
-
-### Deinstallation
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/WinkelmannSoftware/it-health-monitor/main/uninstall.sh -o /tmp/uninstall-it-health-monitor.sh && sudo bash /tmp/uninstall-it-health-monitor.sh
-```
-
-## Wiki-Inhalt
-
-Nutze die Navigation in der Sidebar für Installation, Betrieb, Wartungsmodus, Messwerte, Outbox, Historie, Logs, Konfiguration und die vollständige Befehlsreferenz.
-
----
-
-**Merksatz:** Der Agent misst. WS.ITTC bewertet.
+> Der Agent misst. WS.ITTC bewertet.

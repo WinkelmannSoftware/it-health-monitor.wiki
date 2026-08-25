@@ -1,37 +1,30 @@
 # Logs und wichtige Pfade
 
-## Scheduler-Logs der letzten 10 Minuten
+## Journal
 
 ```bash
 sudo journalctl -u wsittc-agent-scheduler.service --since "10 minutes ago" --no-pager
-```
-
-## Logs live verfolgen
-
-```bash
 sudo journalctl -u wsittc-agent-scheduler.service -f
-```
-
-## Timer-Journal
-
-```bash
 sudo journalctl -u wsittc-agent-scheduler.timer --no-pager
 ```
 
-## Wartungsereignisse
+Wartungsereignisse:
 
 ```bash
 sudo journalctl --since "24 hours ago" --no-pager | grep -i wartung
 ```
 
-## Wichtige Pfade
+Tokenwerte dürfen nicht in Logs kopiert oder bei Supportanfragen veröffentlicht werden.
+
+## Pfade
 
 | Zweck | Pfad |
 |---|---|
 | Binary | `/usr/local/bin/wsittc-agent` |
-| Konfiguration | `/etc/wsittc-agent/config.toml` |
-| Agent-Token | `/etc/wsittc-agent/agent.token` |
-| Status | `/var/lib/wsittc-agent/` |
+| lokale Konfiguration | `/etc/wsittc-agent/config.toml` |
+| Device-/Legacy-Token | `/etc/wsittc-agent/agent.token` (`0600`) |
+| Status und stabile Device ID | `/var/lib/wsittc-agent/` |
+| Managed Policy | `/var/lib/wsittc-agent/policy/` |
 | Historie | `/var/lib/wsittc-agent/history/` |
 | Outbox | `/var/lib/wsittc-agent/outbox/` |
 | Quarantäne | `/var/lib/wsittc-agent/outbox/failed/` |

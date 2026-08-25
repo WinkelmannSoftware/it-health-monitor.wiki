@@ -1,63 +1,29 @@
 # Nachrichten und Outbox
 
-Die Outbox ist die lokale Warteschlange für noch nicht bestätigte WS.ITTC-Nachrichten.
-
-Standardpfad:
-
-```text
-/var/lib/wsittc-agent/outbox/
-```
-
-## Outbox-Status
+Der Agent arbeitet offlinefähig. Jede fällige Nachricht wird zunächst atomar unter `/var/lib/wsittc-agent/outbox/` gepuffert.
 
 ```bash
 sudo wsittc-agent --outbox-status
+sudo wsittc-agent --queue-inventory
+sudo wsittc-agent --sync-now
 ```
 
-## Nachrichten auflisten
+Nachrichten anzeigen:
 
 ```bash
 sudo find /var/lib/wsittc-agent/outbox -maxdepth 1 -type f -name '*.json' -printf '%f\n' | sort
 ```
 
-## Neueste Nachricht anzeigen
+Erst eine erfolgreiche HTTP-`2xx`-Antwort bestätigt eine Nachricht und erlaubt ihre Entfernung. Bei deaktiviertem Transport, Netzwerkfehler oder Serverstörung bleibt sie erhalten.
 
-```bash
-latest="$(sudo find /var/lib/wsittc-agent/outbox -maxdepth 1 -type f -name '*.json' | sort | tail -n 1)" && sudo jq . "$latest"
-```
+## Quarantäne
 
-## Kerndaten der neuesten Nachricht
-
-```bash
-latest="$(sudo find /var/lib/wsittc-agent/outbox -maxdepth 1 -type f -name '*.json' | sort | tail -n 1)" && sudo jq '{message_type, collected_at, mode, detail_level, message_id}' "$latest"
-```
-
-## Inventar manuell puffern
-
-```bash
-sudo wsittc-agent --queue-inventory
-```
-
-## Outbox synchronisieren
-
-```bash
-sudo wsittc-agent --sync-now
-```
-
-Bei deaktiviertem oder fehlgeschlagenem Transport bleiben Nachrichten lokal erhalten. Erfolgreich bestätigte Nachrichten dürfen erst nach HTTP `2xx` entfernt werden.
-
-## Quarantäne beschädigter Nachrichten
-
-Pfad:
-
-```text
-/var/lib/wsittc-agent/outbox/failed/
-```
-
-Anzeigen:
+Ungültige Nachrichten werden nach `/var/lib/wsittc-agent/outbox/failed/` verschoben, damit sie gültige Nachrichten nicht blockieren:
 
 ```bash
 sudo ls -lah /var/lib/wsittc-agent/outbox/failed/
 ```
 
-Beschädigte Nachrichten sollen gültige Outbox-Nachrichten nicht blockieren.
+Agent- und Enrollment-Token werden niemals in die Outbox geschrieben.
+
+Bei Device-Token-Ingestion kann eine erfolgreiche Antwort zusätzlich Policy-Version und ETag ankündigen. Diese Metadaten ändern nichts an der `2xx`-Bestätigung der übertragenen Nachricht.

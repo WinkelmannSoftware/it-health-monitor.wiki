@@ -1,76 +1,27 @@
 # Messwerte, Hardware und IDs
 
-## Menschenlesbare Ausgabe
+## Ausgaben
 
 ```bash
 sudo wsittc-agent
-```
-
-## Technische Zusatzdetails
-
-```bash
 sudo wsittc-agent --technical
-```
-
-## Vollständiger WS.ITTC-Snapshot als JSON
-
-```bash
 sudo wsittc-agent --json | jq
-```
-
-## Systemmessung
-
-```bash
 sudo wsittc-agent --json-system | jq
+sudo wsittc-agent --json-disk | jq
+sudo wsittc-agent --json-inventory | jq
+sudo wsittc-agent --identity
 ```
 
 Im Normalbetrieb ist das Detaillevel `compact`, im Wartungsmodus `detailed`.
 
-## Datenträger-, SMART- und NVMe-Daten
+## Hardwaredaten
 
-```bash
-sudo wsittc-agent --json-disk | jq
-```
+Je nach System erfasst der Agent Modelle, Seriennummern, Firmware, WWN, SMART-Rohstatus, Temperaturen, Power-On Hours, Power Cycles, ATA-Attribute und NVMe-Werte. Fehlende Sensoren sind zulässig: VMs liefern häufig keine hwmon-Temperatur und kein SMART.
 
-Je nach Laufwerk werden unter anderem erfasst:
-
-- Modell
-- Seriennummer
-- Firmware
-- WWN, soweit vorhanden
-- SMART-Zustand
-- Temperatur
-- Power-On Hours
-- Power Cycles
-- ATA-SMART-Rohattribute
-- NVMe Percentage Used
-- NVMe Available Spare
-- NVMe Available Spare Threshold
-- Host Read Commands
-- Host Write Commands
-- Controller Busy Time
-- NVMe-Temperatursensoren
-
-`SMART PASSED/FAILED` darf als vom Laufwerk gelieferter Rohstatus übernommen werden. Eine eigene Grün/Orange/Rot-Bewertung findet im Agenten nicht statt.
-
-## Hardware-Inventar
-
-```bash
-sudo wsittc-agent --json-inventory | jq
-```
+`SMART PASSED/FAILED` darf als vom Laufwerk gelieferter Rohstatus übernommen werden. Der Agent leitet daraus keine eigene grüne, orange oder rote fachliche Bewertung ab.
 
 ## Stabile IDs
 
-```bash
-sudo wsittc-agent --identity
-```
+Device-, Agent-Instance-, Disk-, Netzwerk- und Dateisystem-IDs ermöglichen die Wiedererkennung. Die Device ID bleibt lokal und wird beim Enrollment mit dem individuellen Credential verknüpft.
 
-Dazu gehören je nach Hardware:
-
-- Device-ID
-- Agent-Instance-ID
-- Disk-IDs
-- Netzwerk-IDs
-- Dateisystem-IDs
-
-Die IDs dienen zur Wiedererkennung derselben Hardware über mehrere Messungen hinweg.
+Das Policy-Schema enthält eine Metrikauswahl. Dynamische Metric Selection ist in v1.0.13 jedoch noch nicht vollständig runtime-aktiv.

@@ -1,1 +1,1 @@
-**WS.ITTC | IT - Health - Monitor v1.0.12.1** · Der Agent misst. WS.ITTC bewertet.
+**WS.ITTC** · IT - Health - Monitor · Dokumentationsstand 25.08.2026 · Der Agent misst. WS.ITTC bewertet.

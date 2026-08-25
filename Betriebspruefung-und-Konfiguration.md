@@ -1,6 +1,6 @@
 # Betriebsprüfung und Konfiguration
 
-## Betriebsprüfung
+## Doctor
 
 ```bash
 sudo wsittc-agent --doctor
@@ -9,28 +9,22 @@ sudo wsittc-agent --doctor
 Der Doctor prüft unter anderem:
 
 - Root-Rechte
-- `lsblk`
-- `smartctl`
-- `lspci`
-- `dmidecode`
-- `journalctl`
-- Konfiguration
-- Historienverzeichnis
-- Outbox
-- Statusverzeichnis
-- Scheduler
-- hwmon-Temperatursensoren
-- Transportstatus
+- `lsblk`, `smartctl`, `lspci`, `dmidecode` und `journalctl`
+- lokale Konfiguration
+- Policy State und Managed Policy
+- Effective Configuration
+- Transport
+- Historie und Outbox
+- Statusverzeichnis und Scheduler
+- hwmon
 
-Ein vollständig sauberer Stand endet beispielsweise mit:
+Ein erfolgreicher praktischer v1.0.13-Test endete mit `0 Fehler | 0 Hinweise`. Ein hwmon-Gerät ohne Temperaturkanal ist lediglich Information. Virtuelle Maschinen können ohne hwmon-Temperatur und SMART arbeiten; das allein ist kein Fehler.
 
-```text
-Ergebnis: 0 Fehler | 0 Hinweis(e)
-```
-
-## Konfiguration prüfen
+## Konfiguration
 
 ```bash
+sudo wsittc-agent --check-config
+sudo nano /etc/wsittc-agent/config.toml
 sudo wsittc-agent --check-config
 ```
 
@@ -40,25 +34,7 @@ Standardpfad:
 /etc/wsittc-agent/config.toml
 ```
 
-## Konfiguration anzeigen
-
-```bash
-sudo cat /etc/wsittc-agent/config.toml
-```
-
-## Konfiguration bearbeiten
-
-```bash
-sudo nano /etc/wsittc-agent/config.toml
-```
-
-Danach immer prüfen:
-
-```bash
-sudo wsittc-agent --check-config
-```
-
-## Erwartete Kernkonfiguration
+Kernkonfiguration:
 
 ```toml
 [intervals]
@@ -75,9 +51,19 @@ journal_lookback = "15m"
 journal_max_events = 100
 
 [transport]
-enabled = false
-endpoint = ""
+enabled = true
+endpoint = "https://wsittc.example/api/v1/agent/messages"
 token_file = "/etc/wsittc-agent/agent.token"
 timeout = "15s"
 batch_size = 20
+```
+
+Extern ist HTTPS Pflicht. Für localhost-Entwicklung ist HTTP erlaubt.
+
+## Lokale und effektive Konfiguration
+
+Transport, Endpoint, Token-Datei und Geräteidentität bleiben lokal. Eine gültige Managed Policy kann Laufzeitintervalle und Wartungswerte überlagern. Die wirksame Quelle zeigt:
+
+```bash
+sudo wsittc-agent --schedule-status
 ```
