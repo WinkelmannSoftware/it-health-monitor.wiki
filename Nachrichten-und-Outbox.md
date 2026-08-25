@@ -16,6 +16,8 @@ sudo find /var/lib/wsittc-agent/outbox -maxdepth 1 -type f -name '*.json' -print
 
 Erst eine erfolgreiche HTTP-`2xx`-Antwort bestätigt eine Nachricht und erlaubt ihre Entfernung. Bei deaktiviertem Transport, Netzwerkfehler oder Serverstörung bleibt sie erhalten.
 
+Dadurch gehen bei kurzfristigen Netzwerk- oder Serverausfällen keine bereits gepufferten Messungen verloren.
+
 ## Quarantäne
 
 Ungültige Nachrichten werden nach `/var/lib/wsittc-agent/outbox/failed/` verschoben, damit sie gültige Nachrichten nicht blockieren:

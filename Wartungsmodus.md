@@ -31,3 +31,9 @@ sudo wsittc-agent --maintenance-off
 ```
 
 Managed Policy v1 kann Intervalle und maximale Dauer vorgeben. Der separate Diagnostic Mode ist im Schema vorbereitet, aber noch kein vollständig runtime-aktiver neuer Telemetriepfad.
+
+Die aktuell wirksamen Wartungswerte zeigt jederzeit:
+
+```bash
+sudo wsittc-agent --schedule-status
+```

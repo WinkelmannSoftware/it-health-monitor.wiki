@@ -13,7 +13,7 @@ fast-YYYY-MM-DD.jsonl
 health-YYYY-MM-DD.jsonl
 ```
 
-`fast` enthält Systemmessungen, `health` Datenträger-/SMART-/NVMe-Rohdaten. Diese lokale Agenthistorie ist von serverseitiger Retention getrennt.
+`fast` enthält Systemmessungen, `health` Datenträger-/SMART-/NVMe-Rohdaten. Die lokale Agenthistorie arbeitet unabhängig von der optionalen zentralen Übertragung.
 
 ## Anzeigen
 

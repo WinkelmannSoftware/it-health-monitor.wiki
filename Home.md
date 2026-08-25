@@ -1,52 +1,39 @@
-# WS.ITTC
+# WS.ITTC | IT Health Monitor – Linux Agent
 
-WS.ITTC ist ein entstehendes, selbst betriebenes IT Team Cockpit. Der **IT - Health - Monitor** ist ein zentraler Bestandteil: Linux-Agenten erfassen technische Rohdaten, der Server speichert und bewertet sie und das Webfrontend stellt Geräte, Historie und Zustände dar.
+Der IT Health Monitor ist ein Bestandteil des entstehenden **WS.ITTC – IT Team Cockpit**. Dieses Wiki dokumentiert ausschließlich Installation, Konfiguration und Betrieb des Linux Agents `wsittc-agent`.
 
-Das Projekt richtet sich an kleine Unternehmen, kleine IT-Teams, Selfhoster und Homelab-Anwender ohne eigenes großes Monitoring-Team.
+Der Agent erfasst technische Rohdaten, führt eine lokale Historie, puffert Nachrichten offlinefähig und überträgt sie optional an WS.ITTC. Eine fachliche Grün-/Orange-/Rot-Bewertung findet nicht im Agenten statt.
 
-## Entwicklungsstand am 25.08.2026
+## Aktueller Stand
 
-| Bereich | Status |
-|---|---|
-| Server, PostgreSQL und React-Weboberfläche | ✅ implementierte Grundlage |
-| Agent-Ingestion, Geräteübersicht, Historie und Health-Auswertung | ✅ implementiert |
-| Device Enrollment und individuelle Device Tokens | ✅ implementiert und praktisch getestet |
-| Zentrale Monitoring Policy und Rolloutstatus | ✅ implementiert und praktisch getestet |
-| Capacity Calculator V2 mit beobachteten Daten | ✅ implementiert |
-| Community-Login mit `admin`/`viewer` | ⬜ geplant |
-| E-Mail-Benachrichtigungen | ⬜ geplant |
-| Sicheres Agent Auto-Update | ⬜ geplant |
-| Enterprise-Funktionen für mehrere Organisationen | ⬜ spätere Entwicklungsstufe |
+- Interne Programmversion: **1.0.13**
+- Basis: v1.0.12.1
+- Paketrevision: `wsittc-linux-agent-v1.0.13.2.zip`
+- Projektordner im Archiv: `wsittc-linux-agent-v1.0.13`
+- Plattformen: Debian, Ubuntu und Linux Mint auf AMD64 und ARM64
 
-## Agent-Versionen
+Agent v1.0.13 ergänzt insbesondere Device-Token-Unterstützung, den Managed Policy Client, Policy-Hash-Prüfung, ETag/`If-None-Match`, persistenten Policy State, Effective Config, `--policy-status`, einen erweiterten Doctor und den Installer-Bugfix gegen doppelte `[transport]`-Tabellen.
 
-- Aktuell veröffentlichtes GitHub-Release: **v1.0.12.1**
-- Aktueller Entwicklungskandidat: **v1.0.13** im Branch `feature/agent-policy-client-v1.0.13`
-- Stand des Bugfixes: Commit `cda1b5718237e939846a9dddc03f9c820c3815a6`
-- Paketkandidat: `wsittc-linux-agent-v1.0.13.2.zip`
-- Interne Agent-Version und Projektordner bleiben `1.0.13` beziehungsweise `wsittc-linux-agent-v1.0.13`
+> Hinweis: v1.0.13 befindet sich im finalen Release-Test auf dem Feature-Branch. Das aktuell veröffentlichte GitHub-Release bleibt v1.0.12.1, bis v1.0.13 gemergt, getaggt und veröffentlicht wurde.
 
-Für v1.0.13 existieren am 25.08.2026 noch kein Merge nach `main`, kein Tag und kein GitHub-Release. Die Version befindet sich im finalen Release-Test.
+## Wichtige Kommandos
 
-## Grundprinzip
-
-```text
-Agent: sammelt → normalisiert → puffert → überträgt
-Server: speichert → bewertet → historisiert → warnt
+```bash
+sudo wsittc-agent --doctor
+sudo wsittc-agent --check-config
+sudo wsittc-agent --policy-status
+sudo wsittc-agent --schedule-status
+sudo wsittc-agent --outbox-status
 ```
 
-Health-Auswertung und Grenzwerte gehören auf den Server. Fehlende Sensorwerte werden als `unknown` behandelt und sind nicht automatisch ein Agentfehler.
+## Wichtige Pfade
 
-## Aktuelle Architektur
+```text
+/etc/wsittc-agent/config.toml
+/etc/wsittc-agent/agent.token
+/var/lib/wsittc-agent/history/
+/var/lib/wsittc-agent/outbox/
+/var/lib/wsittc-agent/policy/
+```
 
-- Go-Backend
-- PostgreSQL
-- React + TypeScript + Vite
-- Produktionszugriff über Port `8080`
-- Vite-Port `5173` ausschließlich für die Frontend-Entwicklung
-
-## Dokumentation
-
-Die Navigation führt zu Installation und Betrieb des Agenten sowie zu Serverarchitektur, APIs, Enrollment, Managed Policy, Health-Auswertung, Kapazitätsplanung, Sicherheit und Roadmap.
-
-> Der Agent misst. WS.ITTC bewertet.
+Nutze die Sidebar für Installation, Betrieb, Messwerte, Enrollment, Managed Policy, Transport, Sicherheit und Fehlersuche.

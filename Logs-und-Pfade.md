@@ -30,3 +30,5 @@ Tokenwerte dürfen nicht in Logs kopiert oder bei Supportanfragen veröffentlich
 | Quarantäne | `/var/lib/wsittc-agent/outbox/failed/` |
 | systemd-Timer | `/etc/systemd/system/wsittc-agent-scheduler.timer` |
 | systemd-Service | `/etc/systemd/system/wsittc-agent-scheduler.service` |
+
+Policy-Zustand sollte über `sudo wsittc-agent --policy-status` statt durch manuelles Ändern der Dateien geprüft werden.

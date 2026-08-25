@@ -22,6 +22,8 @@ Konfigurationsquelle: WS.ITTC Policy v1
 
 Ohne gültige Managed Policy bleibt die lokale `config.toml` wirksam.
 
+`--schedule-status` zeigt damit nicht nur die Intervalle, sondern auch, ob lokale Konfiguration oder `WS.ITTC Policy vN` die wirksame Quelle ist.
+
 ## Scheduler prüfen
 
 ```bash

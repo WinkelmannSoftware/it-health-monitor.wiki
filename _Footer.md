@@ -1,1 +1,1 @@
-**WS.ITTC** · IT - Health - Monitor · Dokumentationsstand 25.08.2026 · Der Agent misst. WS.ITTC bewertet.
+**WS.ITTC | IT Health Monitor – Linux Agent v1.0.13** · Dokumentationsstand 25.08.2026

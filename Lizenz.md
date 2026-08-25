@@ -1,6 +1,6 @@
 # Lizenz
 
-Der Open-Source-Teil von **WS.ITTC** einschließlich des Moduls **IT - Health - Monitor** wird unter der GNU Affero General Public License v3.0 oder neuer veröffentlicht.
+Der **WS.ITTC | IT Health Monitor – Linux Agent** wird unter der GNU Affero General Public License v3.0 oder neuer veröffentlicht.
 
 **SPDX-License-Identifier:** `AGPL-3.0-or-later`
 

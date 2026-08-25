@@ -1,39 +1,42 @@
 # Troubleshooting
 
-## Doctor zuerst ausführen
+## Grundprüfung
 
 ```bash
 sudo wsittc-agent --doctor
+sudo wsittc-agent --check-config
+sudo wsittc-agent --schedule-status
+sudo wsittc-agent --policy-status
+sudo wsittc-agent --outbox-status
 ```
 
-Fehlende hwmon-Temperaturkanäle oder fehlendes SMART in einer VM sind nicht automatisch Fehler. Der Doctor darf dies als Information melden.
+## Temperatur oder SMART fehlen
 
-## Konfiguration prüfen
+Virtuelle Maschinen und manche Hardware liefern keine hwmon-Temperatur oder kein SMART. Das ist nicht automatisch ein Fehler. Entscheidend sind die konkreten Doctor-Ausgaben und technischen Hinweise.
+
+## Konfiguration enthält `[transport]` mehrfach
+
+Eine TOML-Tabelle darf nur einmal vorhanden sein. Agent-Paketrevision v1.0.13.2 korrigiert den Installer, damit Installation oder Upgrade keinen zusätzlichen `[transport]`-Block erzeugen.
+
+Vor einer manuellen Korrektur Sicherung anlegen und vorhandene Werte für Endpoint, `token_file`, Timeout und Batch-Größe erhalten. Danach prüfen:
 
 ```bash
 sudo wsittc-agent --check-config
 ```
 
-Eine TOML-Datei darf jede Tabelle nur einmal enthalten. Bei v1.0.13 wurde ein Installerpfad korrigiert, der unter bestimmten Umständen einen zweiten `[transport]`-Block ergänzen konnte. Ursache waren eine zu strikte textbasierte Erkennung und eine unnötige zusätzliche Prüfung bei Neuinstallationen.
+## Keine Managed Policy aktiv
 
-Der Fix verwendet `scripts/ensure-transport-config.sh`. Tests decken Neuinstallation, Upgrade, wiederholtes Upgrade, bestehende Werte, Inline-Kommentare und CRLF ab.
+- Ein individuelles Device Token ist erforderlich.
+- Mit Legacy Token bleibt die lokale Konfiguration aktiv.
+- Prüfe `--policy-status`, Transport und Outbox.
+- Ohne jemals angewendete Policy ist `lokale config.toml` die erwartete Quelle.
 
-Der alte Installer ergänzte ausschließlich deaktivierte Standardwerte. Ein praktisch beobachteter zweiter aktivierter Block lässt sich daher nicht diesem Append-Inhalt zuordnen und entstand vermutlich in einem anderen oder manuellen Konfigurationsschritt.
-
-## Policy prüfen
-
-```bash
-sudo wsittc-agent --policy-status
-sudo wsittc-agent --schedule-status
-```
-
-Ohne jemals aktivierte Managed Policy ist die lokale `config.toml` die erwartete Quelle. Legacy Tokens erhalten keine Policy-Hinweise.
-
-## Outbox prüfen
+## Nachrichten bleiben in der Outbox
 
 ```bash
-sudo wsittc-agent --outbox-status
 sudo wsittc-agent --sync-now
+sudo wsittc-agent --outbox-status
+sudo journalctl -u wsittc-agent-scheduler.service --since '15 minutes ago' --no-pager
 ```
 
-Bei Netzwerk- oder Serverfehlern bleiben Nachrichten erhalten. Dateien unter `outbox/failed/` sind quarantänisierte ungültige Nachrichten und sollten technisch geprüft werden.
+Bei HTTP-Fehlern, Timeout, TLS-, DNS-, Netzwerk- oder Authentifizierungsproblemen bleiben Nachrichten absichtlich erhalten.

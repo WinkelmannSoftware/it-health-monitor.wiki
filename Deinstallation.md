@@ -28,6 +28,6 @@ systemctl status wsittc-agent-scheduler.timer --no-pager
 
 ## Vollständige Datenlöschung
 
-> Achtung: Eine vollständige Löschung entfernt auch Device Token, Identität, Policy, Historie und ungesendete Outbox-Nachrichten. Sie ist nicht Bestandteil der normalen Deinstallation und muss bewusst anhand der eigenen Sicherungs- und Enrollment-Strategie erfolgen.
+> Achtung: Eine vollständige Löschung entfernt auch Device Token, Geräteidentität, Managed Policy, Historie und ungesendete Outbox-Nachrichten. Sie ist nicht Bestandteil der normalen Deinstallation und muss bewusst anhand der eigenen Sicherungs- und Enrollment-Strategie erfolgen.
 
 Für eine spätere Wiederinstallation zuerst die passende veröffentlichte Paketversion und deren Prüfsumme kontrollieren.

@@ -20,6 +20,8 @@ Der Doctor prüft unter anderem:
 
 Ein erfolgreicher praktischer v1.0.13-Test endete mit `0 Fehler | 0 Hinweise`. Ein hwmon-Gerät ohne Temperaturkanal ist lediglich Information. Virtuelle Maschinen können ohne hwmon-Temperatur und SMART arbeiten; das allein ist kein Fehler.
 
+In v1.0.13 prüft der Doctor zusätzlich Policy State, Managed Policy und Effective Config.
+
 ## Konfiguration
 
 ```bash
@@ -67,3 +69,5 @@ Transport, Endpoint, Token-Datei und Geräteidentität bleiben lokal. Eine gült
 ```bash
 sudo wsittc-agent --schedule-status
 ```
+
+Der Installer legt bei Neuinstallationen genau eine `[transport]`-Tabelle an. Bei Upgrades bleiben vorhandene Transportwerte erhalten.

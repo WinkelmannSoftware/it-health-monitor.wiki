@@ -48,4 +48,4 @@ sudo wsittc-agent --schedule-status
 systemctl status wsittc-agent-scheduler.timer --no-pager
 ```
 
-Eine vorhandene Konfiguration und Token-Datei werden bei Upgrades nicht überschrieben.
+Eine vorhandene Konfiguration und Token-Datei werden bei Upgrades nicht überschrieben. Paketrevision v1.0.13.2 korrigiert außerdem die Behandlung der `[transport]`-Tabelle bei Installation und Upgrade.

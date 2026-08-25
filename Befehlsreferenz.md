@@ -29,3 +29,5 @@
 | `wsittc-agent --sync-now` | Outbox synchronisieren |
 
 Optionale Pfade: `--config`, `--history-dir`, `--outbox-dir` und `--state-dir`. Nur eine JSON-Ausgabeoption gleichzeitig verwenden.
+
+Die Kommandos `--policy-status`, `--schedule-status` und `--doctor` lösen keine willkürlichen Remote-Befehle aus; sie zeigen beziehungsweise prüfen lokalen Agentzustand.

@@ -1,60 +1,38 @@
-# Sicherheit und Enrollment
+# Device Enrollment und Sicherheit
+
+Device Enrollment registriert einen Agenten bei WS.ITTC und ersetzt schrittweise gemeinsam verwendete Legacy Tokens durch individuelle Geräte-Credentials.
 
 ## Tokenarten
-
-Die gemeinsame Legacy-Authentifizierung wird schrittweise durch individuelle Credentials ersetzt.
 
 - Enrollment Token: `enr_EXAMPLE`
 - Device Token: `devtok_EXAMPLE`
 
-Token werden serverseitig nicht im Klartext gespeichert. Gespeichert werden SHA-256-Hashes und ein ungefährlicher Prefix zur Zuordnung.
+Das Enrollment Token dient nur zur Registrierung. Nach erfolgreichem Enrollment erhält das Gerät ein individuelles Device Token. Dieses authentifiziert genau diesen Agenten bei späteren Übertragungen und Policy-Abfragen.
 
-Enrollment Tokens können Ablaufzeit, maximale Verwendungen, Widerruf, Beschreibung, Usage Counter und letzte Verwendung besitzen.
-
-Device Credentials sind an ein Gerät gebunden, einzeln widerrufbar und enthalten Prefix, Erstellungszeit, `last_used` und optional Beschreibung. Mehrere Credentials pro Gerät sind möglich.
-
-## Enrollment
-
-```text
-POST /api/v1/enrollment
-```
-
-Nach gültigem Enrollment erhält das Gerät ein individuelles Device Credential. Der Agent speichert es unter:
+## Token-Datei
 
 ```text
 /etc/wsittc-agent/agent.token
 ```
 
-Die Datei muss Modus `0600` besitzen. Token gehören weder in Konfiguration, Logs, Outbox noch Dokumentationsbeispiele.
+Erforderliche Dateirechte:
+
+```bash
+sudo chmod 0600 /etc/wsittc-agent/agent.token
+```
+
+Prüfen, ohne den Inhalt auszugeben:
+
+```bash
+sudo stat -c '%a %U:%G %n' /etc/wsittc-agent/agent.token
+```
+
+Token dürfen nicht in `config.toml`, Shell-Historie, Logs, Screenshots oder Supportausgaben kopiert werden. Dieses Wiki verwendet ausschließlich Platzhalter.
 
 ## Legacy-Kompatibilität
 
-Der Server kann Legacy-Authentifizierung vorübergehend aktivieren:
+Bestehende Legacy-Geräte können vorübergehend weiterarbeiten. Die Migration kann Gerät für Gerät erfolgen. Legacy Tokens ermöglichen keine Managed Policy; langfristiges Ziel sind individuelle Device Tokens.
 
-```text
-WSITTC_LEGACY_AGENT_TOKEN_ENABLED=true
-```
+## Transportabsicherung
 
-Bestehende Geräte funktionieren weiter und können einzeln migriert werden. Es gibt keine erzwungene gleichzeitige Migration. Langfristiges Ziel sind individuelle Device Tokens. Nur Device-Token-Geräte erhalten Managed-Policy-Hinweise.
-
-## Transport
-
-Externe unverschlüsselte HTTP-Endpunkte werden abgelehnt. Für externe Server ist HTTPS erforderlich. HTTP ist ausschließlich für localhost-Entwicklung erlaubt, zum Beispiel:
-
-```text
-http://127.0.0.1:8080/api/v1/agent/messages
-```
-
-Dies ist keine Empfehlung für produktive Remote-Installationen.
-
-## Geplanter Installationsablauf
-
-Ein späteres Zielbild ist:
-
-```bash
-curl https://example.invalid/installer | sudo bash -s -- \
-  --server https://wsittc.example \
-  --enrollment-token enr_EXAMPLE
-```
-
-Dieser Einzeiler wird aktuell noch nicht vollständig unterstützt. Künftig soll der Installer Paket und Signatur beziehungsweise Prüfsumme prüfen, installieren, systemd konfigurieren, eine stabile Device ID verwenden, Enrollment durchführen, das Device Token mit `0600` speichern und anschließend Scheduler sowie initiale Übertragung starten.
+Für externe WS.ITTC-Endpunkte ist HTTPS erforderlich. Unverschlüsseltes HTTP ist nur für localhost-Entwicklung zulässig. Weitere Details stehen unter [Transport und HTTPS](Transport-und-HTTPS).

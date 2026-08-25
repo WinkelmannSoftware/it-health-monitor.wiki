@@ -1,81 +1,57 @@
-# Managed Policy
+# Managed Policy und Effective Config
 
-Der Policy Client ist neu in Agent v1.0.13. Die Version befindet sich am 25.08.2026 im finalen Release-Test auf dem Feature-Branch und ist noch kein veröffentlichtes GitHub-Release.
+Agent v1.0.13 kann zentrale Monitoring-Einstellungen empfangen und als Managed Policy verwenden. Diese Funktion setzt ein individuelles Device Token voraus.
 
-## Implementierter Ablauf
+## Ablauf aus Sicht des Agents
 
 Der Agent kann:
 
-- Policy-Hinweise aus erfolgreichen Ingestion-Antworten erkennen
-- gewünschte Policy-Version und ETag verarbeiten
-- die Policy vom Server laden
-- `If-None-Match` senden und HTTP `304 Not Modified` verarbeiten
-- den kanonischen Policy-Hash validieren
-- Policy und Status atomar und persistent speichern
-- `active`, `previous` und `state` verwalten
-- angewendete, abgelehnte oder fehlerhafte Policies melden
-- bei Serverfehlern die letzte gültige Policy weiterverwenden
+- Policy-Hinweise in einer erfolgreichen Ingestion-Antwort erkennen
+- die gewünschte Policy-Version erkennen
+- die Policy abrufen
+- den Policy-Hash validieren
+- ETag und `If-None-Match` verwenden
+- HTTP `304 Not Modified` verarbeiten
+- Policy-Dateien atomar lokal speichern
+- gewünschten und angewendeten Stand persistent verwalten
+- Applied, Rejected oder Error an WS.ITTC melden
+- zentrale Schedulerwerte verwenden
 
-Lokaler Pfad:
+## Lokaler Policy-Pfad
 
 ```text
 /var/lib/wsittc-agent/policy/
 ```
 
-Status:
+Der Agent verwaltet dort unter anderem aktiven, vorherigen und persistenten Policy-Zustand. Die Dateien sollten nicht manuell editiert werden.
 
-```bash
-sudo wsittc-agent --policy-status
-sudo wsittc-agent --schedule-status
-```
-
-## Effective Configuration
+## Effective Config
 
 Die Managed Policy ersetzt nicht die gesamte lokale Konfiguration:
 
 ```text
-lokale config.toml + gültige Managed Policy = Effective Configuration
+lokale config.toml + gültige Managed Policy = Effective Config
 ```
 
-Transport, Server-Endpunkt, Token-Datei und Geräteidentität bleiben lokal. v1.0.13 übernimmt aktuell System-, Datenträger- und Wartungsintervalle sowie die Wartungsdauer aus Policy v1.
+Lokal bleiben insbesondere:
 
-Aktuelle Laufzeitwerte:
+- Transportaktivierung
+- Server-Endpunkt
+- Token-Datei
+- Timeout und Batch-Größe
+- Geräteidentität
 
-- System: 5 Minuten
-- Datenträger/SMART: 2 Stunden
-- Wartung: System 1 Minute, Datenträger 10 Minuten, Standarddauer 2 Stunden
+Policy v1.0.13 kann aktuell Systemintervall, Datenträgerintervall, Wartungsintervalle und Wartungsdauer für den Scheduler übernehmen.
 
-Ein erfolgreicher Test zeigte `Konfigurationsquelle: WS.ITTC Policy v1`.
+## Status prüfen
 
-## Default Policy Schema 1.0
+```bash
+sudo wsittc-agent --policy-status
+sudo wsittc-agent --schedule-status
+sudo wsittc-agent --doctor
+```
 
-| Bereich | Wert |
-|---|---|
-| Heartbeat | 300 Sekunden |
-| Mini Health | 300 Sekunden |
-| Mini-Health-Metriken | `cpu_percent`, `ram_percent`, `cpu_temperature_c`, `filesystem_used_percent`, `disk_temperature_c`, `load_1m` |
-| Detailed Health | 43200 Sekunden |
-| Disk / SMART | 7200 Sekunden |
-| Inventory | 86400 Sekunden |
-| Jitter | bis etwa 30 Sekunden |
-| Maintenance System | 60 Sekunden |
-| Maintenance Disk | 600 Sekunden |
-| Maintenance max/default duration | 7200 Sekunden |
-
-## Vorbereitet, aber noch nicht vollständig runtime-aktiv
-
-- 🟡 separates Heartbeat-Verhalten
-- 🟡 neues Mini-Health-Payload
-- 🟡 Detailed Health Policy
-- 🟡 Inventory Policy als eigener neuer Laufzeitpfad
-- 🟡 Immediate Events
-- 🟡 Diagnostic Mode
-- 🟡 dynamische Metric Selection
-- 🟡 vollständige Jitter-Ausführung
-
-Diese Felder sind im Schema vorhanden und validierbar, stellen aber noch keine vollständig aktiven neuen Telemetriepfade dar.
-
-## Beispiel eines erfolgreichen Zustands
+Ein erfolgreicher Zustand kann beispielsweise zeigen:
 
 ```text
 Quelle: Managed Policy
@@ -83,20 +59,20 @@ Schema: 1.0
 Gewünscht: Version 1
 Angewendet: Version 1
 Status: Aktuell
-Hash: sha256:32e663fe772f147541be1854fb287e7b118ca9cfbaff183fec33744be1b542ef
-ETag: "policy-1-32e663fe772f1475"
 ```
 
-## Praktischer Rollouttest
+`--schedule-status` zeigt bei aktiver Policy beispielsweise:
 
 ```text
-policy_version: 1
-total_devices: 2
-device_token_devices: 1
-legacy_devices: 1
-current: 1
-pending: 0
-error: 0
+Konfigurationsquelle: WS.ITTC Policy v1
 ```
 
-Damit wurde die schrittweise Migration mit einem Device-Token-Gerät und einem Legacy-Gerät erfolgreich geprüft.
+## Fehler- und Offlineverhalten
+
+Bei einem vorübergehenden Server- oder Netzwerkfehler verwendet der Agent die letzte gültig aktivierte Policy weiter. Wurde noch nie eine Policy angewendet, bleibt die lokale `config.toml` wirksam.
+
+Legacy Tokens erhalten keine Managed-Policy-Hinweise. Messung, Historie und Outbox funktionieren dabei weiterhin mit lokaler Konfiguration.
+
+## Noch nicht vollständig runtime-aktiv
+
+Im Schema vorhandene Felder für separates Heartbeat, neue Mini-/Detailed-Health-Payloads, Inventory Policy, Immediate Events, Diagnostic Mode, dynamische Metrikauswahl und vollständige Jitter-Ausführung sind in v1.0.13 noch keine vollständig aktiven neuen Telemetriepfade.

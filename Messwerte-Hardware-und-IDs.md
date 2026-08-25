@@ -1,4 +1,4 @@
-# Messwerte, Hardware und IDs
+# Messwerte und Hardware
 
 ## Ausgaben
 
@@ -22,6 +22,6 @@ Je nach System erfasst der Agent Modelle, Seriennummern, Firmware, WWN, SMART-Ro
 
 ## Stabile IDs
 
-Device-, Agent-Instance-, Disk-, Netzwerk- und Dateisystem-IDs ermöglichen die Wiedererkennung. Die Device ID bleibt lokal und wird beim Enrollment mit dem individuellen Credential verknüpft.
+Device-, Agent-Instance-, Disk-, Netzwerk- und Dateisystem-IDs ermöglichen die Wiedererkennung. Details stehen unter [Geräteidentität](Geraeteidentitaet).
 
 Das Policy-Schema enthält eine Metrikauswahl. Dynamische Metric Selection ist in v1.0.13 jedoch noch nicht vollständig runtime-aktiv.
